@@ -1,0 +1,129 @@
+# Expense Tracker
+
+A Streamlit app that analyzes bank statements from multiple banks and file formats. Upload a statement, see where your money went, and get personalized suggestions on how to spend less.
+
+## Features
+
+- **Multi-format import** — PDF, Excel (`.xlsx`), and CSV bank statements
+- **Multi-bank support** — flexible parsing for different statement layouts (credit unions, column-aligned PDFs, tabular exports)
+- **Smart spending totals** — calculates total spending while excluding transfers between your own accounts
+- **Category breakdown** — groups expenses into Dining, Groceries, Shopping, Subscriptions, Transportation, and more
+- **Savings suggestions** — highlights top spending categories and where to cut back
+- **Financial advice** — cash flow insights, savings rate, and practical money tips
+- **Interactive dashboard** — charts, top merchants, and full transaction list
+
+## Project Structure
+
+```
+Expense Tracker/
+├── expense_tracker.py   # Main Streamlit app
+├── pdf_parser.py          # Multi-strategy PDF bank statement parser
+├── requirements.txt
+└── README.md
+```
+
+## Requirements
+
+- Python 3.9+
+- See `requirements.txt` for dependencies
+
+## Setup
+
+```bash
+git clone https://github.com/YOUR_USERNAME/expense-tracker.git
+cd expense-tracker
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Usage
+
+```bash
+streamlit run expense_tracker.py
+```
+
+If the `streamlit` command is not found, run:
+
+```bash
+python -m streamlit run expense_tracker.py
+```
+
+Then open the URL shown in the terminal (usually `http://localhost:8501`).
+
+1. Click **Upload a bank statement**
+2. Choose a PDF, Excel, or CSV file from your bank
+3. Review spending totals, categories, and advice
+
+## Supported File Types
+
+| Format | Notes |
+|--------|-------|
+| **PDF** | Uses multiple parsing strategies for different bank layouts. CSV/Excel exports are more reliable if available. |
+| **Excel (.xlsx)** | Auto-detects common column names across sheets and header rows. |
+| **CSV** | Auto-detects date, description, and amount (or debit/credit) columns. |
+
+## How Spending Is Calculated
+
+- **Spending** = debit/charge transactions (negative amounts)
+- **Excluded** = transfers between your own accounts (savings, checking, ACH transfers, credit card payments, investment transfers, etc.)
+- **Deposits / credits** are shown separately and used for cash flow and savings rate insights
+
+## Expense Categories
+
+Transactions are automatically categorized when possible:
+
+- Dining & Coffee
+- Groceries
+- Shopping
+- Subscriptions
+- Transportation
+- Utilities & Bills
+- Entertainment
+- Health
+- Travel
+- Other
+
+## PDF Parsing
+
+The PDF parser tries several strategies and picks the best result:
+
+- Credit union layout (date, description, amount, balance)
+- Column-aligned statements
+- Debit/credit + balance columns
+- Embedded tables
+- Generic date + amount scanning
+- Word-position extraction for messy layouts
+
+## Tips for Best Results
+
+- Export **CSV or Excel** from your bank when possible — most reliable
+- Make sure the statement includes **dates, descriptions, and amounts**
+- One statement period at a time works best (e.g. one monthly statement)
+
+## Troubleshooting
+
+**`command not found: streamlit`**
+
+Recreate your virtual environment:
+
+```bash
+cd expense-tracker
+rm -rf venv
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python -m streamlit run expense_tracker.py
+```
+
+**No transactions detected from a PDF**
+
+Try downloading a CSV or Excel export from your bank instead. PDF layouts vary widely between institutions.
+
+## Author
+
+Chloe Gates
+
+## License
+
+This project is for personal and educational use.
